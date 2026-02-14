@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Love ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            width: 400px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-top: 15px;
+            transition: opacity 0.5s ease;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: #ff4d6d;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="title">Welcome My Love ❤️</h1>
+    <p id="message">Click next to start our Valentine Week journey 💕</p>
+    <img id="image" src="1st.jpg">
+    <button onclick="nextDay()">Next ➡</button>
+</div>
+
+<script>
+    let step = 0;
+
+    const days = [
+        {title: "🌹 Rose Day", msg: "A rose for the most beautiful girl in my life.", img: "rose.jpg"},
+        {title: "💍 Propose Day", msg: "Will you always be mine and make my life magical?", img: "propose.jpg"},
+        {title: "🍫 Chocolate Day", msg: "You are sweeter than every chocolate in this world.", img: "chocolate.jpg"},
+        {title: "🧸 Teddy Day", msg: "Sending you the warmest virtual hug with a cute teddy.", img: "teddy.jpg"},
+        {title: "🤝 Promise Day", msg: "I promise to stand by you in every situation.", img: "promise.jpg"},
+        {title: "🤗 Hug Day", msg: "Here’s the tightest hug filled with love.", img: "hug.jpg"},
+        {title: "❤️ Valentine’s Day", msg: "You are my today, tomorrow, and forever. I love you ❤️", img: "2nd.jpg"}
+    ];
+
+    function nextDay() {
+        if (step < days.length) {
+            document.getElementById("title").innerText = days[step].title;
+            document.getElementById("message").innerText = days[step].msg;
+            document.getElementById("image").src = days[step].img;
+            step++;
+        } else {
+            document.querySelector(".card").innerHTML =
+                "<h1>Forever With You ❤️</h1><p>Thank you for being my everything 💖</p>";
+        }
+    }
+</script>
+
+</body>
+</html>
